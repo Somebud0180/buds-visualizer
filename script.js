@@ -5,11 +5,13 @@ const bg = document.getElementById("bg"); // the page background
 const seekbar = document.getElementById("seekbar"); // the playback timeline
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+const party = document.getElementById("party");
 
 // Variables
 let audioCtx; // lets us interact with the browser's audio
 let analyzer; // the audio analyzer!
 let data; // frequency data
+let avgHeight = 0;
 
 // Code
 file.onchange = () => {
@@ -17,7 +19,7 @@ file.onchange = () => {
 	if (!file.files.length) return; // only run if a file was selected
 
 	audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
-	bg.disabled = false;
+	bg.className = "";
 	updateSeekbar();
 };
 
@@ -91,6 +93,7 @@ function draw() {
 	ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
 	const barWidth = canvas.width / data.length; // define a bar width
+	const now = new Date();
 
 	for (let i = 0; i < data.length; i++) {
 		// loop through all frequencies in our data
@@ -106,7 +109,14 @@ function draw() {
 			barWidth - 1,
 			barHeight * 2,
 		); // create one bar!
+
+		avgHeight = (avgHeight + heightPerc) / 2;
 	}
+
+	party.style.setProperty(
+		"background-color",
+		`hsl(${now.getTime() % 360}, ${avgHeight * 80}%, 60%)`,
+	);
 
 	requestAnimationFrame(draw);
 }

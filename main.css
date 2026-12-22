@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@2000&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@2020&display=swap");
 
 * {
 	box-sizing: border-box;
-	pointer-events: auto;
 }
 
 body {
@@ -12,25 +12,68 @@ body {
 	font-optical-sizing: auto;
 	font-weight: 400;
 	font-style: normal;
-	font-variation-settings: "YEAR" 1979;
+	font-variation-settings: "YEAR" 2000;
 }
 
 body,
-main {
+main,
+footer {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 16px;
 }
 
-input {
+footer {
+	position: absolute;
+	bottom: 0;
+	gap: 0rem;
+	font-variation-settings: "YEAR" 2020;
+}
+
+footer a {
+	margin: -0.5rem auto;
+}
+
+input,
+header,
+footer {
 	z-index: 1;
+}
+
+input[type="file"] {
+	min-width: 50vw;
+	font-weight: bold;
+}
+
+input[type="file"]::file-selector-button {
+	background-color: #4caf50;
+	color: white;
+	border: none;
+	padding: 0.75rem 1.5rem;
+	border-radius: 2rem;
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+input[type="file"]::file-selector-button:hover {
+	background-color: #45a049;
+}
+
+.disabled-div {
+	pointer-events: none;
 }
 
 #seekbar {
 	flex: 1;
 	min-width: 50vw;
 	accent-color: currentColor;
+}
+
+#canvas {
+	min-width: 500px;
+	max-width: 90vw;
+	min-height: 300px;
+	max-height: 50vh;
 }
 
 #bg {
@@ -40,5 +83,16 @@ input {
 	width: 100%;
 	height: 100%;
 	z-index: 0;
-	pointer-events: auto;
+}
+
+#party {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+	pointer-events: none;
+	opacity: 0.8;
+	filter: blur(128px);
 }
