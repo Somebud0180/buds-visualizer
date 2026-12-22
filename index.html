@@ -14,42 +14,20 @@
 
 		<main>
 			<audio id="audio" preload="metadata"></audio>
-			<div class="controls">
-				<button
-					id="playtoggle"
-					type="button"
-					aria-label="Play"
-					aria-pressed="false"
-					disabled
-				>
-					<dotlottie-wc
-						id="playimg"
-						src="icons8-pause.json"
-						speed="1"
-						class="play-animation"
-						mode="forward"
-						aria-hidden="true"
-					></dotlottie-wc>
-				</button>
-				<input
-					id="seekbar"
-					class="timeline"
-					type="range"
-					min="0"
-					max="0"
-					step="0.1"
-					value="0"
-					aria-label="Seek"
-					disabled
-				/>
-			</div>
+			<input
+				id="seekbar"
+				type="range"
+				min="0"
+				max="0"
+				step="0.1"
+				value="0"
+				aria-label="Seek"
+				disabled
+			/>
 			<canvas id="canvas" width="500" height="300"></canvas>
 		</main>
 
+		<div id="bg" aria-label="Play" aria-pressed="false"></div>
 		<script src="script.js"></script>
-		<script
-			src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"
-			type="module"
-		></script>
 	</body>
 </html>

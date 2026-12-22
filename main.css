@@ -22,44 +22,17 @@ main {
 	gap: 16px;
 }
 
-.controls {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	width: min(100%, 800px);
-}
-
-#playtoggle {
-	display: grid;
-	flex: 0 0 48px;
-	place-items: center;
-	width: 48px;
-	height: 48px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	background: transparent;
-	cursor: pointer;
-}
-
-#playtoggle:focus-visible {
-	outline: 2px solid currentColor;
-	outline-offset: 3px;
-}
-
-#playtoggle:disabled {
-	cursor: not-allowed;
-	opacity: 0.5;
-}
-
-.play-animation {
-	display: block;
-	width: 48px;
-	height: 48px;
-}
-
-.timeline {
+#seekbar {
 	flex: 1;
-	min-width: 0;
+	min-width: 50vw;
 	accent-color: currentColor;
+}
+
+#bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
 }

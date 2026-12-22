@@ -1,8 +1,7 @@
 // Constants
 const file = document.getElementById("file"); // file uploader
 const audio = document.getElementById("audio"); // you play audio through this
-const playButton = document.getElementById("playtoggle"); // the play/pause button
-const playImg = document.getElementById("playimg"); // the play/pause button
+const bg = document.getElementById("bg"); // the page background
 const seekbar = document.getElementById("seekbar"); // the playback timeline
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
@@ -11,7 +10,6 @@ const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 let audioCtx; // lets us interact with the browser's audio
 let analyzer; // the audio analyzer!
 let data; // frequency data
-let lottiePlayer;
 
 // Code
 file.onchange = () => {
@@ -19,11 +17,11 @@ file.onchange = () => {
 	if (!file.files.length) return; // only run if a file was selected
 
 	audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
-	playButton.disabled = false;
+	bg.disabled = false;
 	updateSeekbar();
 };
 
-playButton.onclick = () => {
+bg.addEventListener("click", () => {
 	if (audio.paused) {
 		audio.play().catch((error) => {
 			console.error("Audio playback failed:", error);
@@ -31,21 +29,6 @@ playButton.onclick = () => {
 	} else {
 		audio.pause();
 	}
-};
-
-customElements.whenDefined("dotlottie-wc").then(() => {
-	lottiePlayer = playImg.dotLottie;
-	if (!lottiePlayer) {
-		console.error("The play/pause Lottie animation did not load.");
-		return;
-	}
-
-	lottiePlayer.addEventListener("load", initializeLottie);
-	lottiePlayer.addEventListener("loadError", (error) => {
-		console.error("The play/pause Lottie animation failed to load:", error);
-	});
-
-	if (lottiePlayer.totalFrames > 0) initializeLottie();
 });
 
 audio.addEventListener("play", () => syncPlaybackAnimation(true));
@@ -62,23 +45,8 @@ seekbar.addEventListener("input", () => {
 });
 
 function syncPlaybackAnimation(isPlaying) {
-	playButton.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
-	playButton.setAttribute("aria-pressed", String(isPlaying));
-
-	if (!lottiePlayer) return;
-
-	const [startFrame, endFrame] = isPlaying ? [20, 25] : [3, 8];
-	lottiePlayer.setMode("forward");
-	lottiePlayer.setSegment(startFrame, endFrame);
-	lottiePlayer.play();
-}
-
-function initializeLottie() {
-	if (!lottiePlayer || lottiePlayer.totalFrames === 0) return;
-
-	lottiePlayer.removeEventListener("load", initializeLottie);
-	lottiePlayer.setFrame(8);
-	syncPlaybackAnimation(!audio.paused && !audio.ended);
+	bg.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+	bg.setAttribute("aria-pressed", String(isPlaying));
 }
 
 function updateSeekbar() {
