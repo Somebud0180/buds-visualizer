@@ -2,16 +2,54 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<title>Audio Visualizer</title>
+		<title>Bud's Audio Visualizer</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="main.css" />
 	</head>
 	<body>
-		<input type="file" id="file" accept="audio/*" />
-		<audio id="audio" controls></audio>
-		<canvas id="canvas" width="800" height="300"></canvas>
+		<header>
+			<h1>Bud's Audio Visualizer</h1>
+			<input type="file" id="file" accept="audio/*" />
+		</header>
 
-		<script>
-			// javascript goes here later!
-		</script>
+		<main>
+			<audio id="audio" preload="metadata"></audio>
+			<div class="controls">
+				<button
+					id="playtoggle"
+					type="button"
+					aria-label="Play"
+					aria-pressed="false"
+					disabled
+				>
+					<dotlottie-wc
+						id="playimg"
+						src="icons8-pause.json"
+						speed="1"
+						class="play-animation"
+						mode="forward"
+						aria-hidden="true"
+					></dotlottie-wc>
+				</button>
+				<input
+					id="seekbar"
+					class="timeline"
+					type="range"
+					min="0"
+					max="0"
+					step="0.1"
+					value="0"
+					aria-label="Seek"
+					disabled
+				/>
+			</div>
+			<canvas id="canvas" width="500" height="300"></canvas>
+		</main>
+
+		<script src="script.js"></script>
+		<script
+			src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"
+			type="module"
+		></script>
 	</body>
 </html>
