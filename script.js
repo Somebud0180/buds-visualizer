@@ -81,6 +81,7 @@ audio.onplay = () => {
 		data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
 		draw();
+		bgDraw();
 	}
 
 	audioCtx.resume();
@@ -93,7 +94,7 @@ function draw() {
 	ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
 	const barWidth = canvas.width / data.length; // define a bar width
-	const now = new Date();
+	let frameHeight = 0;
 
 	for (let i = 0; i < data.length; i++) {
 		// loop through all frequencies in our data
@@ -110,13 +111,18 @@ function draw() {
 			barHeight * 2,
 		); // create one bar!
 
-		avgHeight = (avgHeight + heightPerc) / 2;
+		frameHeight += heightPerc;
 	}
 
-	party.style.setProperty(
-		"background-color",
-		`hsl(${now.getTime() % 360}, ${avgHeight * 80}%, 60%)`,
-	);
-
+	avgHeight = frameHeight / data.length;
 	requestAnimationFrame(draw);
+}
+
+function bgDraw() {
+	const hue = Math.floor(performance.now() / 20) % 360;
+
+	party.style.opacity = String(avgHeight);
+	party.style.backgroundColor = `hsl(${hue}, 80%, 60%)`;
+
+	requestAnimationFrame(bgDraw);
 }
