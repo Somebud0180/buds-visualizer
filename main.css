@@ -90,8 +90,6 @@ input[type="file"]::file-selector-button:hover {
 }
 
 #canvas {
-	width: 80vw;
-	height: 50vh;
 	margin: auto auto;
 }
 
