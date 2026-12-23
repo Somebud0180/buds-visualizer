@@ -13,6 +13,7 @@ body {
 	font-weight: 400;
 	font-style: normal;
 	font-variation-settings: "YEAR" 2000;
+	text-align: center;
 }
 
 body,
@@ -22,6 +23,10 @@ footer {
 	flex-direction: column;
 	align-items: center;
 	gap: 16px;
+}
+
+header h1 {
+	margin: 0 auto;
 }
 
 main {
@@ -40,6 +45,7 @@ footer {
 	bottom: 0;
 	gap: 0rem;
 	font-variation-settings: "YEAR" 2020;
+	text-wrap-style: pretty;
 }
 
 footer a {
