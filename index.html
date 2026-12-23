@@ -9,7 +9,12 @@
 	<body>
 		<header>
 			<h1>Bud's Audio Visualizer</h1>
-			<input type="file" id="file" accept="audio/*" />
+			<p id="filename">No song selected</p>
+			<div id="loader">
+				<input type="file" id="file" accept="audio/*" />
+				<label for="file" id="filebutton">Select Song</label>
+				<button id="default">Load Default</button>
+			</div>
 
 			<audio id="audio" preload="metadata"></audio>
 			<input
@@ -33,12 +38,9 @@
 			<p>By @Somebud</p>
 		</footer>
 
-		<div
-			class="disabled-div"
-			id="bg"
-			aria-label="Play"
-			aria-pressed="false"
-		></div>
+		<div class="disabled-div" id="bg" aria-label="Play" aria-pressed="false">
+			<p id="hint">Tap anywhere to play/pause</p>
+		</div>
 		<div id="party"></div>
 
 		<script src="script.js"></script>

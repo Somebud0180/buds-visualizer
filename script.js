@@ -1,11 +1,14 @@
 // Constants
+const fileName = document.getElementById("filename"); // filename text
 const file = document.getElementById("file"); // file uploader
+const loadDefault = document.getElementById("default"); // load default button
 const audio = document.getElementById("audio"); // you play audio through this
 const bg = document.getElementById("bg"); // the page background
 const seekbar = document.getElementById("seekbar"); // the playback timeline
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
-const party = document.getElementById("party");
+const party = document.getElementById("party"); // background hue
+const hint = document.getElementById("hint"); // play/pause hint text
 
 // Variables
 let audioCtx; // lets us interact with the browser's audio
@@ -19,11 +22,29 @@ file.onchange = () => {
 	if (!file.files.length) return; // only run if a file was selected
 
 	audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+	fileName.textContent = file.fileName;
 	bg.className = "";
 	updateSeekbar();
 };
 
+loadDefault.addEventListener("click", () => {
+	playDefaultSong();
+});
+
+async function playDefaultSong() {
+	const defaultSong = await fetch("Oddity.wav");
+	if (!defaultSong.ok) throw new Error("Failed to fetch song");
+	const blob = await defaultSong.blob();
+	const file = new File([blob], "Oddity.wav", { type: blob.type });
+	audio.src = URL.createObjectURL(file);
+	fileName.textContent = "Oddity by Somebud";
+	bg.className = "";
+	updateSeekbar();
+}
+
 bg.addEventListener("click", () => {
+	hint.style.opacity = 0;
+
 	if (audio.paused) {
 		audio.play().catch((error) => {
 			console.error("Audio playback failed:", error);
