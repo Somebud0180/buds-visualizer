@@ -15,6 +15,8 @@ let audioCtx; // lets us interact with the browser's audio
 let analyzer; // the audio analyzer!
 let data; // frequency data
 let avgHeight = 0;
+let playText = "Tap anywhere to play";
+let resumeText = "Tap anywhere to resume";
 
 // Code
 file.onchange = () => {
@@ -23,6 +25,7 @@ file.onchange = () => {
 
 	audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
 	fileName.textContent = file.fileName;
+	hint.textContent = playText;
 	bg.className = "";
 	updateSeekbar();
 };
@@ -38,19 +41,21 @@ async function playDefaultSong() {
 	const file = new File([blob], "Oddity.wav", { type: blob.type });
 	audio.src = URL.createObjectURL(file);
 	fileName.textContent = "Oddity by Somebud";
+	hint.textContent = playText;
 	bg.className = "";
 	updateSeekbar();
 }
 
 bg.addEventListener("click", () => {
-	hint.style.opacity = 0;
-
 	if (audio.paused) {
 		audio.play().catch((error) => {
 			console.error("Audio playback failed:", error);
 		});
+		hint.style.opacity = 0;
 	} else {
 		audio.pause();
+		hint.textContent = resumeText;
+		hint.style.opacity = 0.5;
 	}
 });
 
