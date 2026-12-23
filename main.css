@@ -6,7 +6,7 @@
 }
 
 body {
-	background-color: #90a9bb;
+	background-color: #babad8;
 	color: black;
 	font-family: "Climate Crisis", sans-serif;
 	font-optical-sizing: auto;
@@ -16,12 +16,23 @@ body {
 }
 
 body,
-main,
+header,
 footer {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 16px;
+}
+
+main {
+	display: flex;
+	align-items: center;
+	justify-items: center;
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 100vh;
+	width: 100vw;
 }
 
 footer {
@@ -35,10 +46,19 @@ footer a {
 	margin: -0.5rem auto;
 }
 
-input,
 header,
 footer {
 	z-index: 1;
+}
+
+footer a {
+	text-decoration: none;
+	color: rgb(138, 71, 196);
+	text-shadow: 0 0 8px #babad880;
+}
+
+footer p {
+	text-shadow: 0 0 8px #babad880;
 }
 
 input[type="file"] {
@@ -70,10 +90,9 @@ input[type="file"]::file-selector-button:hover {
 }
 
 #canvas {
-	min-width: 500px;
-	max-width: 90vw;
-	min-height: 300px;
-	max-height: 50vh;
+	width: 80vw;
+	height: 50vh;
+	margin: auto auto;
 }
 
 #bg {
